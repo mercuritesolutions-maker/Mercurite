@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-bg: #FBF9F7;
+  --color-ink: #1C1917;
+  --color-accent: #2563EB;
+  --color-accent-soft: rgba(37, 99, 235, 0.1);
+  --color-border: rgba(28, 25, 23, 0.08);
+  --color-surface: rgba(28, 25, 23, 0.03);
+
+  --spacing-128: 32rem;
+  --spacing-96: 24rem;
+  --spacing-64: 16rem;
+
+  --shadow-premium: 0 10px 30px rgba(0,0,0,0.12);
+  --shadow-playful: 0 20px 40px rgba(37, 99, 235, 0.2);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans selection:bg-accent selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight leading-[0.9];
+  }
+}
+
+@layer utilities {
+  .interactive {
+    @apply transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)];
+  }
+  .interactive:hover {
+    @apply -translate-y-1 shadow-playful;
+  }
+  .interactive:active {
+    @apply scale-[0.96];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+}
